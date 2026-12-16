@@ -83,6 +83,7 @@ val restoreTrustPatch = bytecodePatch(
             }.repairSameKeyProviderDecision(target)
         }
         launchFilter.askExtensionForSameKey(sameKey)
+        routeSpotifyLoginAroundTheApp("Restore trust on re-signed builds")
 
         enableStatus("restoreTrust")
     }

@@ -4,6 +4,10 @@ Every HushGram release, newest first.
 
 ## Unreleased
 
+### Fixes
+
+* `Restore trust on re-signed builds` now sends the Spotify link (Notes music, Settings > Spotify) through Spotify's web sign-in instead of the Spotify app, which turns a re-signed Instagram away with "Spotify account couldn't be linked". Only Spotify's own sign-in lookup changes. A build without that sign-in code patches as before, with a warning in the patch log.
+
 ### Features
 
 * `Where story buttons sit` under Stories can move Mark as seen and Download into a story's three-dot menu, with Mark as seen first. `Where the mention pill goes` can put the mention count there too. Asked for in #1012.
