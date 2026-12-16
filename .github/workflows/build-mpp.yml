@@ -2,11 +2,7 @@ name: Build MPP
 
 on:
   push:
-    branches:
-      - "**"
-
-  pull_request:
-
+    branches: ["**"]
   workflow_dispatch:
 
 jobs:
@@ -18,37 +14,25 @@ jobs:
       packages: read
 
     env:
-      GITHUB_ACTOR: ${{ github.actor }}
       GITHUB_TOKEN: ${{ secrets.GH_PACKAGES_TOKEN }}
 
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Setup Java 17
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 17
+          cache: gradle
 
-      - name: Setup Android SDK
-        uses: android-actions/setup-android@v3
+      - run: chmod +x gradlew
 
-      - name: Make Gradle executable
-        run: chmod +x gradlew
+      - run: ./gradlew :patches:generatePatchesList
 
-      - name: Generate patch list
-        run: ./gradlew :patches:generatePatchesList
+      - run: ./gradlew :patches:buildAndroid
 
-      - name: Build MPP
-        run: ./gradlew :patches:buildAndroid
-
-      - name: Upload MPP
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
+        if: success()
         with:
           name: HushGram-MPP
-          path: |
-            patches/build/release/*.mpp
-            patches/build/release/*.sha256
-            patches/build/release/*.json
-            patches/build/release/*.bom
+          path: patches/build/release/*
