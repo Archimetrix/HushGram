@@ -27,7 +27,7 @@ jobs:
 
       - run: chmod +x gradlew
 
-      - run: ./gradlew :patches:generatePatchesList
+      - run: ./gradlew --write-verification-metadata sha256 :patches:generatePatchesList
 
       - run: ./gradlew :patches:buildAndroid
 
